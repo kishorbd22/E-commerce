@@ -33,12 +33,17 @@ export default function Navbar({ products }: NavbarProps) {
 
   // Close mobile menu on route change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMenuOpen(false);
   }, [location.pathname]);
 
   // Close mobile menu on Escape
   useEffect(() => {
-    const handler = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, []);

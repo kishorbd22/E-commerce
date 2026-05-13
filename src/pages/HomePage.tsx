@@ -2,13 +2,17 @@ import { useEffect, useState } from 'react';
 import HeroBanner from '../components/HeroBanner';
 import ProductCard from '../components/ProductCard';
 import SkeletonCard from '../components/SkeletonCard';
-import { products } from '../data/products';
+import { products, FALLBACK_IMAGE } from '../data/products';
 
 const brands = ['Apple', 'Samsung', 'Sony', 'Dell', 'HP', 'OnePlus', 'Bose', 'Lenovo'];
 
 export default function HomePage() {
   const [secondsLeft, setSecondsLeft] = useState(6 * 3600 + 45 * 60 + 12);
   const [loading, setLoading] = useState(true);
+
+  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    e.currentTarget.src = FALLBACK_IMAGE;
+  };
   useEffect(() => {
     const timer = setInterval(() => setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0)), 1000);
     return () => clearInterval(timer);
@@ -40,9 +44,14 @@ export default function HomePage() {
           { title: 'Audio', image: products[8].image },
           { title: 'Watches', image: products[12].image },
         ].map((c) => (
-          <div key={c.title} className="overflow-hidden rounded-xl bg-bg-card p-3 shadow-card">
-            <img src={c.image} alt={c.title} className="h-28 w-full rounded object-cover" />
-            <p className="mt-2 heading-font">{c.title}</p>
+          <div key={c.title} className="overflow-hidden rounded-xl bg-bg-card p-3 shadow-card transition-all hover:shadow-card-hover">
+            <img 
+              src={c.image} 
+              alt={c.title} 
+              onError={handleImageError}
+              className="h-28 w-full rounded object-cover transition-transform hover:scale-105" 
+            />
+            <p className="mt-2 heading-font font-bold text-text-primary">{c.title}</p>
           </div>
         ))}
       </section>
