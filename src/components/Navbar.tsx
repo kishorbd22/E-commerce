@@ -21,7 +21,8 @@ const CATEGORY_LINKS = [
   { label: 'Mobiles', to: '/products?category=Mobiles' },
   { label: 'Laptops', to: '/products?category=Laptops' },
   { label: 'Headphones', to: '/products?category=Headphones' },
-  { label: 'Watches', to: '/products?category=Watches' },
+  { label: 'Smart Watches', to: '/products?category=Smart%20Watches' },
+  { label: 'Accessories', to: '/products?category=Accessories' },
   { label: 'Deals', to: '/deals' },
 ];
 
@@ -138,20 +139,21 @@ export default function Navbar({ products }: NavbarProps) {
       {/* ── Category sub-bar (desktop) ── */}
       <div className="hidden border-t border-white/10 md:block">
         <div className="mx-auto flex max-w-7xl gap-5 overflow-x-auto px-4 py-2 text-xs">
-          {CATEGORY_LINKS.map(({ label, to }) => (
-            <NavLink
-              key={label}
-              to={to}
-              id={`nav-category-${label.toLowerCase()}`}
-              className={({ isActive }) =>
-                `whitespace-nowrap transition-colors duration-200 ${
-                  isActive ? 'font-semibold text-white' : 'text-gray-400 hover:text-white'
-                }`
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+          {CATEGORY_LINKS.map(({ label, to }) => {
+            const isCategoryActive = location.pathname + location.search === to;
+            return (
+              <Link
+                key={label}
+                to={to}
+                id={`nav-category-${label.toLowerCase()}`}
+                className={`whitespace-nowrap transition-colors duration-200 ${
+                  isCategoryActive ? 'font-semibold text-white' : 'text-gray-400 hover:text-white'
+                }`}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </div>
       </div>
 
@@ -191,22 +193,23 @@ export default function Navbar({ products }: NavbarProps) {
               <div className="my-1 border-t border-white/10" />
 
               {/* Category links */}
-              {CATEGORY_LINKS.map(({ label, to }) => (
-                <NavLink
-                  key={label}
-                  to={to}
-                  id={`mobile-category-${label.toLowerCase()}`}
-                  className={({ isActive }) =>
-                    `rounded-lg px-3 py-2 text-sm transition-colors ${
-                      isActive
-                        ? 'font-semibold text-white'
+              {CATEGORY_LINKS.map(({ label, to }) => {
+                const isCategoryActive = location.pathname + location.search === to;
+                return (
+                  <Link
+                    key={label}
+                    to={to}
+                    id={`mobile-category-${label.toLowerCase()}`}
+                    className={`rounded-lg px-3 py-2 text-sm transition-colors ${
+                      isCategoryActive
+                        ? 'font-semibold text-white bg-white/10'
                         : 'text-gray-400 hover:bg-white/10 hover:text-white'
-                    }`
-                  }
-                >
-                  {label}
-                </NavLink>
-              ))}
+                    }`}
+                  >
+                    {label}
+                  </Link>
+                );
+              })}
             </div>
           </motion.nav>
         )}

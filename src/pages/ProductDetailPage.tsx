@@ -127,6 +127,13 @@ export default function ProductDetailPage() {
               </span>
             </div>
 
+            <div className="mt-6 border-t border-border pt-6">
+              <h3 className="font-bold text-text-primary">Description</h3>
+              <p className="mt-2 text-sm leading-relaxed text-text-muted">
+                {product.description}
+              </p>
+            </div>
+
             <div className="mt-8 flex gap-4">
               <div className="flex-1">
                 <AnimatePresence mode="wait">

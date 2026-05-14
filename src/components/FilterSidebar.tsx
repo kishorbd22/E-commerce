@@ -1,4 +1,5 @@
 import { categories } from '../data/products';
+import { formatINR } from '../utils';
 
 interface FilterState {
   categories: string[];
@@ -22,12 +23,85 @@ export default function FilterSidebar({ brands, filters, setFilters }: FilterSid
     }));
 
   return (
-    <aside className="space-y-4 rounded-xl bg-bg-mid p-4 text-white shadow-card">
-      <div><h4 className="font-semibold">Category</h4>{categories.map((c) => <label key={c} className="mt-2 block text-sm"><input className="mr-2" type="checkbox" checked={filters.categories.includes(c)} onChange={() => toggle('categories', c)} />{c}</label>)}</div>
-      <div><h4 className="font-semibold">Brand</h4>{brands.map((b) => <label key={b} className="mt-2 block text-sm"><input className="mr-2" type="checkbox" checked={filters.brands.includes(b)} onChange={() => toggle('brands', b)} />{b}</label>)}</div>
-      <div><h4 className="font-semibold">Max Price: Rs.{filters.maxPrice.toLocaleString('en-IN')}</h4><input type="range" min={5000} max={200000} value={filters.maxPrice} onChange={(e) => setFilters((prev) => ({ ...prev, maxPrice: Number(e.target.value) }))} className="w-full" /></div>
-      <div><h4 className="font-semibold">Minimum Rating</h4><select className="mt-2 w-full rounded bg-white p-2 text-text-primary" value={filters.minRating} onChange={(e) => setFilters((prev) => ({ ...prev, minRating: Number(e.target.value) }))}><option value={0}>All</option><option value={4}>4★ and above</option><option value={4.5}>4.5★ and above</option></select></div>
-      <label className="block text-sm"><input className="mr-2" type="checkbox" checked={filters.inStockOnly} onChange={(e) => setFilters((prev) => ({ ...prev, inStockOnly: e.target.checked }))} />In Stock only</label>
+    <aside className="space-y-6 rounded-2xl bg-white p-6 shadow-card border border-border sticky top-24 h-fit">
+      <div>
+        <h4 className="font-bold text-text-primary uppercase tracking-wider text-xs mb-4">Category</h4>
+        <div className="space-y-2">
+          {categories.map((c) => (
+            <label key={c} className="flex items-center gap-3 cursor-pointer group">
+              <input 
+                type="checkbox" 
+                checked={filters.categories.includes(c)} 
+                onChange={() => toggle('categories', c)}
+                className="w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent"
+              />
+              <span className={`text-sm transition-colors ${filters.categories.includes(c) ? 'text-accent font-semibold' : 'text-text-muted group-hover:text-text-primary'}`}>{c}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-border pt-6">
+        <h4 className="font-bold text-text-primary uppercase tracking-wider text-xs mb-4">Brand</h4>
+        <div className="space-y-2 max-h-48 overflow-y-auto pr-2 custom-scrollbar">
+          {brands.map((b) => (
+            <label key={b} className="flex items-center gap-3 cursor-pointer group">
+              <input 
+                type="checkbox" 
+                checked={filters.brands.includes(b)} 
+                onChange={() => toggle('brands', b)}
+                className="w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent"
+              />
+              <span className={`text-sm transition-colors ${filters.brands.includes(b) ? 'text-accent font-semibold' : 'text-text-muted group-hover:text-text-primary'}`}>{b}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-border pt-6">
+        <h4 className="font-bold text-text-primary uppercase tracking-wider text-xs mb-4 flex justify-between">
+          <span>Max Price</span>
+          <span className="text-accent">{formatINR(filters.maxPrice)}</span>
+        </h4>
+        <input 
+          type="range" 
+          min={5000} 
+          max={250000} 
+          step={5000}
+          value={filters.maxPrice} 
+          onChange={(e) => setFilters((prev) => ({ ...prev, maxPrice: Number(e.target.value) }))} 
+          className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-accent" 
+        />
+        <div className="flex justify-between text-[10px] text-text-muted mt-2 font-bold">
+          <span>Rs.5K</span>
+          <span>Rs.250K</span>
+        </div>
+      </div>
+
+      <div className="border-t border-border pt-6">
+        <h4 className="font-bold text-text-primary uppercase tracking-wider text-xs mb-4">Minimum Rating</h4>
+        <select 
+          className="w-full rounded-xl border border-border bg-bg-primary p-3 text-sm font-medium text-text-primary outline-none focus:ring-2 focus:ring-accent/20 transition-all" 
+          value={filters.minRating} 
+          onChange={(e) => setFilters((prev) => ({ ...prev, minRating: Number(e.target.value) }))}
+        >
+          <option value={0}>Any Rating</option>
+          <option value={4}>4★ & above</option>
+          <option value={4.5}>4.5★ & above</option>
+        </select>
+      </div>
+
+      <div className="border-t border-border pt-6">
+        <label className="flex items-center gap-3 cursor-pointer group">
+          <input 
+            type="checkbox" 
+            checked={filters.inStockOnly} 
+            onChange={(e) => setFilters((prev) => ({ ...prev, inStockOnly: e.target.checked }))}
+            className="w-4 h-4 rounded border-gray-300 text-accent focus:ring-accent"
+          />
+          <span className="text-sm font-bold text-text-primary uppercase tracking-wider text-xs">In Stock only</span>
+        </label>
+      </div>
     </aside>
   );
 }

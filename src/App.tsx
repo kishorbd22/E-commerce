@@ -14,6 +14,7 @@ import ProductDetailPage from './pages/ProductDetailPage';
 import ProductListingPage from './pages/ProductListingPage';
 import SearchResultsPage from './pages/SearchResultsPage';
 import WishlistPage from './pages/WishlistPage';
+import { Toaster } from 'react-hot-toast';
 
 function ScrollToTop() {
   const location = useLocation();
@@ -21,11 +22,12 @@ function ScrollToTop() {
   return null;
 }
 
-export default function App() {
+function AppContent() {
   const location = useLocation();
   return (
     <div className="min-h-screen bg-bg-primary text-text-primary">
       <ScrollToTop />
+      <Toaster position="bottom-right" reverseOrder={false} />
       <Navbar products={products} />
       <AnimatePresence mode="wait">
         <motion.main key={location.pathname} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
@@ -46,5 +48,15 @@ export default function App() {
       </AnimatePresence>
       <Footer />
     </div>
+  );
+}
+
+import { BrowserRouter } from 'react-router-dom';
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }

@@ -39,14 +39,42 @@ export default function ProductListingPage() {
       <div className="grid gap-4 md:grid-cols-[280px_1fr]">
         <FilterSidebar brands={brands} filters={filters} setFilters={setFilters} />
       <div>
-        <div className="mb-4 rounded-xl bg-bg-card p-3 shadow-card">
-          {['relevance', 'low', 'high', 'newest', 'rated'].map((value) => (
-            <button key={value} onClick={() => setSort(value)} className={`mr-2 rounded-full px-3 py-1 text-sm ${sort === value ? 'bg-accent text-white' : 'bg-gray-100'}`}>
-              {value === 'low' ? 'Price Low→High' : value === 'high' ? 'Price High→Low' : value === 'rated' ? 'Top Rated' : value[0].toUpperCase() + value.slice(1)}
-            </button>
-          ))}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-4 shadow-card border border-border">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold text-text-muted uppercase tracking-wider mr-2">Sort By:</span>
+            {[
+              { label: 'Relevance', value: 'relevance' },
+              { label: 'Price: Low to High', value: 'low' },
+              { label: 'Price: High to Low', value: 'high' },
+              { label: 'Top Rated', value: 'rated' },
+              { label: 'Newest', value: 'newest' }
+            ].map((opt) => (
+              <button 
+                key={opt.value} 
+                onClick={() => setSort(opt.value)} 
+                className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+                  sort === opt.value 
+                    ? 'bg-accent text-white shadow-lg shadow-accent/20' 
+                    : 'bg-gray-100 text-text-muted hover:bg-gray-200'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-sm font-medium text-text-muted">{filtered.length} Products Found</p>
         </div>
-        <div className="grid gap-3 md:grid-cols-3">{loading ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />) : filtered.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {loading ? Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />) : filtered.map((p) => <ProductCard key={p.id} product={p} />)}
+        </div>
+        {filtered.length === 0 && (
+          <div className="flex flex-col items-center justify-center py-20 text-center">
+            <div className="text-6xl mb-4">🔍</div>
+            <h3 className="text-xl font-bold">No products match your filters</h3>
+            <p className="text-text-muted mt-2">Try adjusting your filters or search terms</p>
+            <button onClick={() => setFilters({ categories: [], brands: [], minRating: 0, inStockOnly: false, maxPrice: 200000 })} className="mt-6 text-accent font-bold hover:underline">Clear all filters</button>
+          </div>
+        )}
       </div>
       </div>
     </div>
