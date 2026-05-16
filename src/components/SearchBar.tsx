@@ -19,7 +19,14 @@ export default function SearchBar({ products }: SearchBarProps) {
   }, [query]);
 
   const results = useMemo(
-    () => products.filter((item) => item.name.toLowerCase().includes(debounced.toLowerCase())).slice(0, 5),
+    () =>
+      products
+        .filter(
+          (item) =>
+            item.name.toLowerCase().includes(debounced.toLowerCase()) ||
+            item.brand.toLowerCase().includes(debounced.toLowerCase())
+        )
+        .slice(0, 5),
     [debounced, products]
   );
 

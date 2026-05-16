@@ -3,18 +3,23 @@ import { useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
 import { products } from './data/products';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import DealsPage from './pages/DealsPage';
 import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
 import NotFoundPage from './pages/NotFoundPage';
 import OrdersPage from './pages/OrdersPage';
 import ProductDetailPage from './pages/ProductDetailPage';
 import ProductListingPage from './pages/ProductListingPage';
 import SearchResultsPage from './pages/SearchResultsPage';
+import SignupPage from './pages/SignupPage';
 import WishlistPage from './pages/WishlistPage';
 import { Toaster } from 'react-hot-toast';
+import { useAuthStore } from './store/authStore';
+import LoadingSpinner from './components/LoadingSpinner';
 
 function ScrollToTop() {
   const location = useLocation();
@@ -24,6 +29,17 @@ function ScrollToTop() {
 
 function AppContent() {
   const location = useLocation();
+  const initialized = useAuthStore((s) => s.initialized);
+
+  // Show a full-page loader until Firebase determines auth state
+  if (!initialized) {
+    return (
+      <div className="min-h-screen bg-bg-primary text-text-primary">
+        <LoadingSpinner fullPage />
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-bg-primary text-text-primary">
       <ScrollToTop />
@@ -35,12 +51,17 @@ function AppContent() {
             <Route path="/" element={<HomePage />} />
             <Route path="/products" element={<ProductListingPage />} />
             <Route path="/products/:id" element={<ProductDetailPage />} />
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/checkout" element={<CheckoutPage />} />
-            <Route path="/orders" element={<OrdersPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
             <Route path="/search" element={<SearchResultsPage />} />
             <Route path="/deals" element={<DealsPage />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/signup" element={<SignupPage />} />
+
+            {/* Protected routes — require login */}
+            <Route path="/cart" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />
+            <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
+            <Route path="/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
+            <Route path="/wishlist" element={<ProtectedRoute><WishlistPage /></ProtectedRoute>} />
+
             <Route path="/home" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
