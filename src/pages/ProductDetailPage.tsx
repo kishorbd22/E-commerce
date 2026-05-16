@@ -105,7 +105,7 @@ export default function ProductDetailPage() {
 
         <div className="flex flex-col rounded-2xl bg-white p-6 shadow-card border border-border">
           <div className="flex-1">
-            <p className="text-sm font-semibold tracking-wide text-accent uppercase">{product.brand}</p>
+            <p className="text-sm font-semibold tracking-wide text-accent uppercase">{product.brand} • {product.category}</p>
             <h1 className="heading-font mt-1 text-3xl font-bold text-text-primary">{product.name}</h1>
             
             <div className="mt-4 flex items-center gap-4">

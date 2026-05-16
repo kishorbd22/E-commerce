@@ -56,7 +56,7 @@ export default function SearchBar({ products }: SearchBarProps) {
         <div className="absolute top-12 z-20 w-full rounded-xl border border-border bg-white p-2 shadow-card">
           {results.length ? (
             results.map((item) => (
-              <Link key={item.id} to={`/products/${item.id}`} className="flex items-center gap-3 rounded p-2 hover:bg-gray-100">
+              <Link key={item.id} to={`/product/${item.id}`} className="flex items-center gap-3 rounded p-2 hover:bg-gray-100">
                 <img src={item.image} alt={item.name} className="h-10 w-10 rounded object-cover" />
                 <div className="flex-1">
                   <p className="text-sm text-text-primary">{item.name}</p>

@@ -38,7 +38,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     >
       {/* Image Area */}
       <div className="relative aspect-square overflow-hidden rounded-xl bg-gray-50">
-        <Link to={`/products/${product.id}`} className="block h-full w-full">
+        <Link to={`/product/${product.id}`} className="block h-full w-full">
           <img
             src={product.image}
             alt={product.name}
@@ -76,7 +76,7 @@ export default function ProductCard({ product }: ProductCardProps) {
             <Heart className={`h-4.5 w-4.5 ${wishlisted ? 'fill-current' : ''}`} />
           </button>
           <Link
-            to={`/products/${product.id}`}
+            to={`/product/${product.id}`}
             className="flex h-9 w-9 items-center justify-center rounded-full glass text-text-muted shadow-lg transition-all hover:scale-110 hover:text-accent"
           >
             <Eye className="h-4.5 w-4.5" />
@@ -88,7 +88,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="mt-4 flex-1 flex flex-col">
         <p className="text-[10px] font-bold uppercase tracking-widest text-text-muted">{product.brand}</p>
         <Link 
-          to={`/products/${product.id}`} 
+          to={`/product/${product.id}`} 
           className="mt-1 line-clamp-2 min-h-[2.5rem] font-heading font-semibold text-text-primary transition-colors hover:text-accent"
         >
           {product.name}

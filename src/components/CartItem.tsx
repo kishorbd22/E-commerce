@@ -36,7 +36,7 @@ export default function CartItem({ item }: CartItemProps) {
       exit={{ opacity: 0, scale: 0.95 }}
       className="flex flex-col gap-4 border-b border-border py-6 sm:flex-row sm:items-center"
     >
-      <Link to={`/products/${item.product.id}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gray-50 border border-border">
+      <Link to={`/product/${item.product.id}`} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gray-50 border border-border">
         <img
           src={item.product.image}
           alt={item.product.name}
@@ -48,7 +48,7 @@ export default function CartItem({ item }: CartItemProps) {
       <div className="flex flex-1 flex-col justify-between">
         <div className="flex justify-between gap-2">
           <div>
-            <Link to={`/products/${item.product.id}`} className="font-bold text-text-primary hover:text-accent transition-colors">
+            <Link to={`/product/${item.product.id}`} className="font-bold text-text-primary hover:text-accent transition-colors">
               {item.product.name}
             </Link>
             <p className="mt-0.5 text-xs text-text-muted">

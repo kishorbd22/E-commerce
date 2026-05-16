@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin, Globe, MessageCircle, Send, Tv, ArrowRight } from 'lucide-react';
+import { Mail, Phone, MapPin, Globe, Camera, MessageCircle, Play, Share2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
@@ -39,10 +39,11 @@ export default function Footer() {
             </p>
             <div className="flex gap-4">
               {[
-                { icon: <Facebook className="h-5 w-5" />, href: '#' },
-                { icon: <Instagram className="h-5 w-5" />, href: '#' },
-                { icon: <Twitter className="h-5 w-5" />, href: '#' },
-                { icon: <Youtube className="h-5 w-5" />, href: '#' },
+                { icon: <MessageCircle className="h-5 w-5" />, href: '#' },
+                { icon: <Camera className="h-5 w-5" />, href: '#' },
+                { icon: <Globe className="h-5 w-5" />, href: '#' },
+                { icon: <Play className="h-5 w-5" />, href: '#' },
+                { icon: <Share2 className="h-5 w-5" />, href: '#' },
               ].map((social, i) => (
                 <a
                   key={i}
