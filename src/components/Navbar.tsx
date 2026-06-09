@@ -54,11 +54,7 @@ export default function Navbar({ products }: NavbarProps) {
     return () => window.removeEventListener('keydown', handler);
   }, []);
 
-  const activeLinkClass = 'text-white font-semibold border-b-2 border-accent';
-  const inactiveLinkClass = 'text-gray-300 hover:text-white transition-colors duration-200';
 
-  const navLinkStyle = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center gap-1.5 py-1 text-sm ${isActive ? activeLinkClass : inactiveLinkClass}`;
 
   return (
     <header className="sticky top-0 z-50 glass shadow-sm">

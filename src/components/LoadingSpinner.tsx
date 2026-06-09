@@ -27,7 +27,7 @@ export default function LoadingSpinner({ fullPage = false }: { fullPage?: boolea
     duration: 0.5,
     repeat: Infinity,
     repeatType: 'reverse' as const,
-    ease: 'easeInOut',
+    ease: 'easeInOut' as const,
   };
 
   const spinner = (
