@@ -1,22 +1,41 @@
-import { useState, type SyntheticEvent } from 'react';
-import { ArrowLeft, Heart, ShoppingCart, Minus, Plus, AlertCircle } from 'lucide-react';
+import { useState, useEffect, type SyntheticEvent } from 'react';
+import { ArrowLeft, Heart, ShoppingCart, Minus, Plus, AlertCircle, MessageSquarePlus, Clock } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 
 import { products, FALLBACK_IMAGE } from '../data/products';
 import StarRating from '../components/StarRating';
+import ReviewCard from '../components/ReviewCard';
+import RatingSummary from '../components/RatingSummary';
 import { formatINR } from '../utils';
 import { useCartStore } from '../store/cartStore';
 import { useWishlistStore } from '../store/wishlistStore';
+import { useRecentlyViewedStore } from '../store/recentlyViewedStore';
 import ProductCard from '../components/ProductCard';
+import {
+  getReviewsByProductId,
+  sortReviews,
+  getRatingDistribution,
+  getAverageRating,
+  getReviewCount,
+} from '../data/reviews';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
   const product = products.find((item) => item.id === id);
   const { cart, addToCart, updateQuantity } = useCartStore();
   const { wishlist, toggleWishlist } = useWishlistStore();
+  const addRecentlyViewed = useRecentlyViewedStore((s) => s.addRecentlyViewed);
   const [isAdding, setIsAdding] = useState(false);
+  const [sortBy, setSortBy] = useState('recent');
+  const [filterBy, setFilterBy] = useState('all');
+
+  useEffect(() => {
+    if (product) {
+      addRecentlyViewed(product);
+    }
+  }, [product, addRecentlyViewed]);
 
   if (!product) {
     return (
@@ -209,6 +228,96 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
+      <section className="mt-16">
+        <div className="mb-8 flex items-center gap-3">
+          <MessageSquarePlus className="h-6 w-6 text-accent" />
+          <h3 className="heading-font text-2xl font-bold">Customer Reviews</h3>
+        </div>
+
+        {(() => {
+          const allReviews = getReviewsByProductId(product.id);
+          const avgRating = getAverageRating(product.id);
+          const reviewCount = getReviewCount(product.id);
+          const distribution = getRatingDistribution(product.id);
+
+          const filtered = filterBy === 'all' ? allReviews : allReviews.filter((r) => r.rating === Number(filterBy));
+          const sorted = sortReviews(filtered, sortBy);
+
+          return (
+            <div className="space-y-8">
+              <RatingSummary reviews={allReviews} distribution={distribution} />
+
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-text-muted">Filter:</span>
+                  {['all', '5', '4', '3', '2', '1'].map((option) => (
+                    <button
+                      key={option}
+                      onClick={() => setFilterBy(option)}
+                      className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all ${
+                        filterBy === option
+                          ? 'bg-accent text-white shadow-md shadow-accent/20'
+                          : 'border border-border bg-white text-text-primary hover:bg-gray-50'
+                      }`}
+                    >
+                      {option === 'all' ? 'All Reviews' : `${option} ★`}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium text-text-muted">Sort:</span>
+                  <select
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value)}
+                    className="rounded-xl border border-border bg-white px-3 py-1.5 text-sm font-medium text-text-primary outline-none transition-all hover:border-accent focus:ring-2 focus:ring-accent/20"
+                  >
+                    <option value="recent">Most Recent</option>
+                    <option value="highest">Highest Rating</option>
+                    <option value="lowest">Lowest Rating</option>
+                  </select>
+                </div>
+              </div>
+
+              {sorted.length > 0 ? (
+                <div className="grid gap-4">
+                  {sorted.map((review, index) => (
+                    <ReviewCard key={review.id} review={review} index={index} />
+                  ))}
+                </div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex flex-col items-center justify-center rounded-2xl border border-border bg-white py-16 text-center"
+                >
+                  <div className="rounded-full bg-gray-50 p-4">
+                    <MessageSquarePlus className="h-10 w-10 text-text-muted" />
+                  </div>
+                  <h4 className="mt-4 text-lg font-bold text-text-primary">No reviews yet</h4>
+                  <p className="mt-2 max-w-md text-sm text-text-muted">
+                    Be the first to review this product! Your feedback helps other customers make better decisions.
+                  </p>
+                </motion.div>
+              )}
+
+              <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-text-primary">
+                      {avgRating > 0 ? `${avgRating} out of 5` : 'No ratings'} • {reviewCount} review{reviewCount !== 1 ? 's' : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <StarRating rating={avgRating} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          );
+        })()}
+      </section>
+
       <section className="mt-12">
         <h3 className="heading-font text-2xl font-bold">Similar Products</h3>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -220,6 +329,34 @@ export default function ProductDetailPage() {
             ))}
         </div>
       </section>
+
+      <section className="mt-16">
+        <div className="mb-6 flex items-center gap-3">
+          <Clock className="h-6 w-6 text-accent" />
+          <h3 className="heading-font text-2xl font-bold">Recently Viewed</h3>
+        </div>
+        <RecentlyViewed currentProductId={product.id} />
+      </section>
     </div>
+  );
+}
+
+function RecentlyViewed({ currentProductId }: { currentProductId: string }) {
+  const recentlyViewed = useRecentlyViewedStore((s) => s.recentlyViewedProducts);
+
+  const items = recentlyViewed.filter((p) => p.id !== currentProductId).slice(0, 6);
+
+  if (!items.length) return null;
+
+  return (
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="relative">
+      <div className="flex gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+        {items.map((p, idx) => (
+          <motion.div key={p.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: idx * 0.05 }} className="min-w-[200px] sm:min-w-0">
+            <ProductCard product={p} />
+          </motion.div>
+        ))}
+      </div>
+    </motion.div>
   );
 }

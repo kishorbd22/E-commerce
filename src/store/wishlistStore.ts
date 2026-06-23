@@ -6,6 +6,7 @@ interface WishlistStore {
   wishlist: Product[];
   toggleWishlist: (product: Product) => void;
   removeFromWishlist: (productId: string) => void;
+  clearWishlist: () => void;
 }
 
 export const useWishlistStore = create<WishlistStore>()(
@@ -25,6 +26,7 @@ export const useWishlistStore = create<WishlistStore>()(
         set((state) => ({
           wishlist: state.wishlist.filter((item) => item.id !== productId),
         })),
+      clearWishlist: () => set({ wishlist: [] }),
     }),
     {
       name: 'electromart-wishlist',

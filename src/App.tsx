@@ -17,6 +17,7 @@ import ProductListingPage from './pages/ProductListingPage';
 import SearchResultsPage from './pages/SearchResultsPage';
 import SignupPage from './pages/SignupPage';
 import WishlistPage from './pages/WishlistPage';
+import RecentlyViewedPage from './pages/RecentlyViewedPage';
 import { Toaster } from 'react-hot-toast';
 import { useAuthStore } from './store/authStore';
 import LoadingSpinner from './components/LoadingSpinner';
@@ -60,6 +61,7 @@ function AppContent() {
             <Route path="/cart" element={<ProtectedRoute><CartPage /></ProtectedRoute>} />
             <Route path="/checkout" element={<ProtectedRoute><CheckoutPage /></ProtectedRoute>} />
             <Route path="/orders" element={<ProtectedRoute><OrdersPage /></ProtectedRoute>} />
+            <Route path="/recently-viewed" element={<RecentlyViewedPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />
 
             <Route path="/home" element={<Navigate to="/" replace />} />

@@ -1,11 +1,12 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { Heart, Menu, ShoppingCart, User, X, Home, LayoutGrid, LogOut } from 'lucide-react';
+import { Heart, Menu, ShoppingCart, User, X, Home, LayoutGrid, LogOut, Clock } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import type { Product } from '../data/products';
 import SearchBar from './SearchBar';
 import { useCartStore } from '../store/cartStore';
 import { useWishlistStore } from '../store/wishlistStore';
+import { useRecentlyViewedStore } from '../store/recentlyViewedStore';
 import { useAuthStore } from '../store/authStore';
 
 interface NavbarProps {
@@ -30,6 +31,7 @@ const CATEGORY_LINKS = [
 export default function Navbar({ products }: NavbarProps) {
   const cartCount = useCartStore((s) => s.cart.length);
   const wishlistCount = useWishlistStore((s) => s.wishlist.length);
+  const recentlyViewedCount = useRecentlyViewedStore((s) => s.recentlyViewedProducts.length);
   const { user, logout } = useAuthStore();
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -113,6 +115,19 @@ export default function Navbar({ products }: NavbarProps) {
 
         {/* Icon actions */}
         <div className="flex flex-shrink-0 items-center gap-4">
+          <Link
+            to="/recently-viewed"
+            id="navbar-recently-viewed"
+            className="relative p-2 text-text-muted hover:text-accent transition-all hover:scale-110"
+          >
+            <Clock className="h-5.5 w-5.5" />
+            {recentlyViewedCount > 0 && (
+              <span className="absolute right-1 top-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-white ring-2 ring-white">
+                {recentlyViewedCount}
+              </span>
+            )}
+          </Link>
+
           <Link
             to="/wishlist"
             id="navbar-wishlist"
